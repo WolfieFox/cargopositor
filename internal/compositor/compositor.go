@@ -66,6 +66,19 @@ func ProduceEmpty(v magica.VoxelObject, inputRamps, outputRamps []string) (r mag
 	return r
 }
 
+
+// RecolourObject applies all the recolour ramp operations in order.
+func RecolourObject(v magica.VoxelObject, inputRamps, outputRamps []string) (r magica.VoxelObject) {
+	r = v.Copy()
+
+	if len(inputRamps) > 0 && len(outputRamps) > 0 {
+		r = Recolour(r, inputRamps[0], outputRamps[0])
+	}
+
+	return r
+}
+
+
 // Identity returns the base object without any changes at all
 func Identity(v magica.VoxelObject) (r magica.VoxelObject) {
 	r = v.Copy()

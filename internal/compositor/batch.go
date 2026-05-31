@@ -163,6 +163,11 @@ func (b *Batch) Run(outputDirectory, voxelDirectory string) (err error) {
 				if err := saveFile(&output, outputFileName); err != nil {
 					return err
 				}
+			case "recolour":
+				output := RecolourObject(input, op.InputColourRamps, op.OutputColourRamps)
+				if err := saveFile(&output, outputFileName); err != nil {
+					return err
+				}
 			case "produce_empty":
 				output := ProduceEmpty(input, op.InputColourRamps, op.OutputColourRamps)
 				if err := saveFile(&output, outputFileName); err != nil {
